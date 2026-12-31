@@ -1,3 +1,73 @@
+# 界面设计参考库 · Awesome DESIGN.md
+
+从用户要完成的任务出发，选择交互规范和视觉风格。可以直接查阅，也可以把整个仓库用作 Codex Skill。
+
+[134 份品牌视觉参考](references/styles.md) · [16 套设计系统与组件库](references/systems.md) · [场景搭配](references/scenarios.md) · [完整示例](references/approval-example.md) · [Skill 入口](SKILL.md) · [English collection](#collection)
+
+## 先看一个例子
+
+给采购主管设计一个中文审批后台。项目已经在用 Ant Design，首要目标是迅速找出即将超时的申请。
+
+| 要解决的问题 | 去哪里找 | 在这个项目里的决定 |
+| --- | --- | --- |
+| 如何比较多笔申请 | [Ant Design 表格](https://ant.design/components/table-cn/) | 按到期时间排序，金额右对齐，选择范围限本页 |
+| 怎么突出主要操作 | [IBM 视觉参考](design-md/ibm/DESIGN.md) | 白底、浅灰表头、细分隔线，蓝色突出操作 |
+| 部分申请已被处理怎么办 | [审批工作台样例](references/approval-example.md) | 分别反馈已通过、已处理和结果待核实，保留筛选位置 |
+
+这三项选择可以写进业务项目自己的 `DESIGN.md`。以后新增页面时，优先延续该项目的决定。
+
+## 安装和更新
+
+**第一次使用**，在终端将仓库克隆到个人 Skill 目录，适用于 macOS 和 Linux。
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/AdrianLeee/awesome-design-md.git "$HOME/.agents/skills/awesome-design-md"
+```
+
+已有本地仓库时，在仓库根目录执行以下命令即可复用这份文件。克隆和链接两种安装方式任选一种。
+
+```bash
+mkdir -p "$HOME/.agents/skills"
+ln -s "$PWD" "$HOME/.agents/skills/awesome-design-md"
+```
+
+目标目录已有同名 Skill 时，保留现有安装，先确认它指向哪个仓库。若新安装未出现在工具列表中，重启 Codex。详见 [Codex Skills 官方说明](https://developers.openai.com/codex/skills/)。
+
+**后续更新**，以下命令对克隆和链接都适用。它会拉取本仓库的 `main`，不会自动合并 VoltAgent 上游的更新。建议把项目定制写在业务项目内，保持参考库干净。
+
+```bash
+git -C "$HOME/.agents/skills/awesome-design-md" pull --ff-only
+```
+
+## 在项目里调用
+
+选一条接近当前任务的提示词即可。Skill 根据项目和场景查找相关段落。离线时可读取全部本地参考，核对最新组件 API 时需要联网。
+
+**选型**
+
+> $awesome-design-md 比较 Ant Design 和 TDesign 对这个客服工作台的适用性。先看项目依赖，只给选型建议。
+
+**生成规范**
+
+> $awesome-design-md 为 Vue 3 的设备监控台编写 DESIGN.md。保留 Element Plus，参考 Linear 的分层，使用浅色主题，说明告警和数据过期状态。
+
+**直接做界面**
+
+> $awesome-design-md 按当前项目的组件和路由实现订单列表。参考有赞的商家场景，补齐筛选为空、批量失败和手机端查看详情的流程。
+
+**评审**
+
+> $awesome-design-md 审查现有小程序的预约表单。重点检查手机号输入、授权被拒、提交失败和返回续填。按影响排序，先不改代码。
+
+## 来源和范围
+
+- 保留 [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) 的品牌分析文件和 [MIT 许可](LICENSE)。它们记录采样页面的视觉特征，使用品牌标志、图片或商业字体时需另行确认授权。
+- 设计系统选材来自设计师易风的 [《收藏丨16个大厂设计组件库UI设计规范》](https://zhuanlan.zhihu.com/p/556256375)。本库提供重新整理的选型建议、交互检查项和官方链接。组件库源代码与完整官方文档需从各项目获取。
+- 维护时，新品牌在 `design-md/<目录>/DESIGN.md` 存放，并加入[中文索引](references/styles.md)。更新系统或平台时，优先检查[系统索引](references/systems.md)中的版本边界和相关场景。
+
+---
+
 
 <a href="https://getdesign.md/design-md-pro">
      <img width="1500" alt="DESIGN.md Pro" src="./assets/design-md-pro.svg" />
@@ -35,7 +105,7 @@
 </div>
 </div>
 
-# Awesome DESIGN.md
+## About the original collection
 
 Copy a DESIGN.md into your project, tell your AI agent “build me a page that looks like this,” and generate high-quality UI that stays visually consistent with the design language.
 
@@ -258,7 +328,7 @@ A Saturday series — DESIGN.md files extracted from the web of the 1990s. Drop 
 
 ## What's Inside Each DESIGN.md
 
-Every file follows the [Stitch DESIGN.md format](https://stitch.withgoogle.com/docs/design-md/specification/) with extended sections:
+The collection uses the [Stitch DESIGN.md format](https://stitch.withgoogle.com/docs/design-md/specification/) as a reference. Available sections vary by site.
 
 | # | Section | What it captures |
 |---|---------|-----------------|
@@ -272,13 +342,7 @@ Every file follows the [Stitch DESIGN.md format](https://stitch.withgoogle.com/d
 | 8 | Responsive Behavior | Breakpoints, touch targets, collapsing strategy |
 | 9 | Agent Prompt Guide | Quick color reference, ready-to-use prompts |
 
-Each site includes:
-
-| File | Purpose |
-|------|---------|
-| `DESIGN.md` | The design system (what agents read) |
-| `preview.html` | Visual catalog showing color swatches, type scale, buttons, cards |
-| `preview-dark.html` | Same catalog with dark surfaces |
+For the local files, see the [visual index](references/styles.md). This checkout contains Markdown analyses. HTML previews are not bundled.
 
 ### How to Use
 

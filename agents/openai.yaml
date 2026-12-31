@@ -1,0 +1,4 @@
+interface:
+  display_name: "界面设计参考库"
+  short_description: "按产品场景搭配设计系统与品牌风格，生成设计规范或实现界面"
+  default_prompt: "使用 $awesome-design-md 根据当前项目选择设计参考，说明取舍，并整理成一份可执行的 DESIGN.md。"
